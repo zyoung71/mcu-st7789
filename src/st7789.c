@@ -79,14 +79,17 @@ void st7789_raset(uint16_t ys, uint16_t ye)
     st7789_cmd(0x2b, data, sizeof(data));
 }
 
-void st7789_init(const struct st7789_config* config, uint16_t width, uint16_t height)
+void st7789_init(const struct st7789_config* config, uint16_t width, uint16_t height, mcu_spi_bus_t** get_bus)
 {
     memcpy(&st7789_cfg, config, sizeof(st7789_cfg));
     st7789_width = width;
     st7789_height = height;
 
     mcu_spi_init(&st7789_cfg.spi_cfg, &spi_bus);
-    
+
+    if (get_bus)
+        *get_bus = spi_bus;
+
     spi_device_cfg.databits = MCU_SPI_DATABITS_8;
     spi_device_cfg.mode = (st7789_cfg.gpio_cs > -1) ? MCU_SPI_MODE_0 : MCU_SPI_MODE_3;
 

@@ -33,7 +33,7 @@ const int lcd_height = 320;
 int main()
 {
     // initialize the lcd
-    st7789_init(&lcd_config, lcd_width, lcd_height);
+    st7789_init(&lcd_config, lcd_width, lcd_height, NULL);
 
     while (1) {
         // make screen black
