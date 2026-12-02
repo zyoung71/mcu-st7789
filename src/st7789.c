@@ -23,12 +23,8 @@ static bool st7789_data_mode = false;
 void st7789_cmd(uint8_t cmd, const uint8_t* data, size_t len) // un-static this function
 {
     spi_device_cfg.databits = MCU_SPI_DATABITS_8;
+    spi_device_cfg.mode = (st7789_cfg.gpio_cs > -1) ? MCU_SPI_MODE_0 : MCU_SPI_MODE_3;
 
-    if (st7789_cfg.gpio_cs > -1) {
-        spi_device_cfg.mode = MCU_SPI_MODE_0;
-    } else {
-        spi_device_cfg.mode = MCU_SPI_MODE_3;
-    }
     mcu_spi_set_config(spi_bus, &spi_device_cfg);
     st7789_data_mode = false;
 
@@ -92,12 +88,7 @@ void st7789_init(const struct st7789_config* config, uint16_t width, uint16_t he
     mcu_spi_init(&st7789_cfg.spi_cfg, &spi_bus);
     
     spi_device_cfg.databits = MCU_SPI_DATABITS_8;
-
-    if (st7789_cfg.gpio_cs > -1) {
-        spi_device_cfg.mode = MCU_SPI_MODE_0;
-    } else {
-        spi_device_cfg.mode = MCU_SPI_MODE_3;
-    }
+    spi_device_cfg.mode = (st7789_cfg.gpio_cs > -1) ? MCU_SPI_MODE_0 : MCU_SPI_MODE_3;
 
     mcu_spi_set_config(spi_bus, &spi_device_cfg);
 
@@ -190,12 +181,8 @@ void st7789_write(const void* data, size_t len)
         st7789_ramwr();
 
         spi_device_cfg.databits = MCU_SPI_DATABITS_16;
-
-        if (st7789_cfg.gpio_cs > -1) {
-            spi_device_cfg.mode = MCU_SPI_MODE_0;
-        } else {
-            spi_device_cfg.mode = MCU_SPI_MODE_3;
-        }
+        spi_device_cfg.mode = (st7789_cfg.gpio_cs > -1) ? MCU_SPI_MODE_0 : MCU_SPI_MODE_3;
+        
         mcu_spi_set_config(spi_bus, &spi_device_cfg);
 
         st7789_data_mode = true;
